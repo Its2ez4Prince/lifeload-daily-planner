@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: theme('colors.brandDark');
+    color: theme('colors.white');
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-brandGray/50 backdrop-blur-lg border border-white/10;
+  }
+
+  .glass-card {
+    @apply bg-brandLightGray/40 backdrop-blur-md border border-white/5 rounded-2xl shadow-xl;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 79, 0, 0.5);
+  }
+}
+
+@keyframes slow-pan {
+  0% {
+    transform: scale(1.05) translate(0, 0);
+  }
+
+  50% {
+    transform: scale(1.1) translate(-1%, -1%);
+  }
+
+  100% {
+    transform: scale(1.05) translate(0, 0);
+  }
+}
+
+.animate-slow-pan {
+  animation: slow-pan 30s ease-in-out infinite;
+}
+
+/* Custom Scrollbar for dark mode */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
