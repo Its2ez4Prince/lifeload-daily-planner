@@ -9,7 +9,7 @@ It takes your context (schedule, pantry, tasks, energy) and generates a practica
 - a system note that explains tradeoffs
 
 ## Why This Project
-People carry too much planning overhead in their heads. LifeLoad reduces that mental load and turns messy daily inputs into a clear, actionable plan.
+People especially women carry too much planning overhead balancing the life between work and personal daily routines in their heads. LifeLoad reduces that mental load and turns messy daily inputs into a clear, actionable plan.
 
 ## Core Features
 - **Daily planner generation** from unified user context
@@ -36,63 +36,6 @@ lifeload-mvp/
 ├── docker-compose.yml     # backend + ollama services
 └── lifeload.db            # local sqlite db (runtime artifact)
 ```
-
-## Quick Start (Docker)
-### 1. Clone and enter project
-```bash
-git clone <your-repo-url>
-cd lifeload-mvp
-```
-
-### 2. Frontend environment
-```bash
-cp frontend/env.local.example frontend/.env.local
-```
-
-### 3. Start backend + Ollama
-```bash
-docker compose up --build
-```
-This launches:
-- Backend at `http://localhost:8000`
-- Ollama at `http://localhost:11434`
-
-### 4. Start frontend
-In another terminal:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Frontend runs at `http://localhost:3000`.
-
-## Local Development (without Docker)
-### Backend
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r backend/requirements.txt
-uvicorn backend.main:app --reload --port 8000
-```
-
-### Frontend
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Set `NEXT_PUBLIC_API_URL` in `frontend/.env.local` (default is `http://localhost:8000`).
-
-## API Endpoints
-- `GET /health` - service health check
-- `POST /generate` - generate Today Card from user context
-- `POST /chat` - conversational assistant response
-- `POST /correction` - persist user correction feedback
-- `GET /corrections/{user_id}` - fetch stored corrections
-- `GET /profile/{user_id}` - get user profile summary
-- `POST /voice` - transcribe + parse + execute voice action
-
 ## Product Flow
 1. User enters energy, meetings, pantry, and tasks.
 2. Frontend sends context to backend `/generate`.
@@ -107,11 +50,12 @@ Set `NEXT_PUBLIC_API_URL` in `frontend/.env.local` (default is `http://localhost
 - analytics for energy/task completion trends
 - mobile-first PWA mode
 
-## Deployment Notes
-- Frontend can be deployed on Vercel.
-- Backend can be deployed on Railway/Render/Fly.
-- Update `NEXT_PUBLIC_API_URL` to your deployed backend URL.
-
+## Future pipeline
+- To integrate twilio for whatsapp message notification on the plan for the day
+- Whatsapp communication with lifeload agent regarding correction on the daily rotine created.
+- Integration with grocery Apps like blinkit and swiggy instamart for automated cart creation according to the grocery items needed to prepare food
+- Integration to teams and slack to fetch daily work planned (meetings, calls) to calculate an eefort of energy left.
+  
 ## Contributing
 PRs and feedback are welcome. Keep changes focused, documented, and tested.
 
